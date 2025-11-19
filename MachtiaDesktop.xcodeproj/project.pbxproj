@@ -1,0 +1,578 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		DBE7EE4C2ECE3836003DF889 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DBE7EE362ECE3835003DF889 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DBE7EE3D2ECE3835003DF889;
+			remoteInfo = MachtiaDesktop;
+		};
+		DBE7EE562ECE3836003DF889 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DBE7EE362ECE3835003DF889 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DBE7EE3D2ECE3835003DF889;
+			remoteInfo = MachtiaDesktop;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		DBE7EE3E2ECE3835003DF889 /* MachtiaDesktop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MachtiaDesktop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBE7EE4B2ECE3836003DF889 /* MachtiaDesktopTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MachtiaDesktopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBE7EE552ECE3836003DF889 /* MachtiaDesktopUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MachtiaDesktopUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		DBE7EE402ECE3835003DF889 /* MachtiaDesktop */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MachtiaDesktop;
+			sourceTree = "<group>";
+		};
+		DBE7EE4E2ECE3836003DF889 /* MachtiaDesktopTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MachtiaDesktopTests;
+			sourceTree = "<group>";
+		};
+		DBE7EE582ECE3836003DF889 /* MachtiaDesktopUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MachtiaDesktopUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DBE7EE3B2ECE3835003DF889 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBE7EE482ECE3836003DF889 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBE7EE522ECE3836003DF889 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DBE7EE352ECE3835003DF889 = {
+			isa = PBXGroup;
+			children = (
+				DBE7EE402ECE3835003DF889 /* MachtiaDesktop */,
+				DBE7EE4E2ECE3836003DF889 /* MachtiaDesktopTests */,
+				DBE7EE582ECE3836003DF889 /* MachtiaDesktopUITests */,
+				DBE7EE3F2ECE3835003DF889 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DBE7EE3F2ECE3835003DF889 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DBE7EE3E2ECE3835003DF889 /* MachtiaDesktop.app */,
+				DBE7EE4B2ECE3836003DF889 /* MachtiaDesktopTests.xctest */,
+				DBE7EE552ECE3836003DF889 /* MachtiaDesktopUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DBE7EE3D2ECE3835003DF889 /* MachtiaDesktop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DBE7EE5F2ECE3836003DF889 /* Build configuration list for PBXNativeTarget "MachtiaDesktop" */;
+			buildPhases = (
+				DBE7EE3A2ECE3835003DF889 /* Sources */,
+				DBE7EE3B2ECE3835003DF889 /* Frameworks */,
+				DBE7EE3C2ECE3835003DF889 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DBE7EE402ECE3835003DF889 /* MachtiaDesktop */,
+			);
+			name = MachtiaDesktop;
+			packageProductDependencies = (
+			);
+			productName = MachtiaDesktop;
+			productReference = DBE7EE3E2ECE3835003DF889 /* MachtiaDesktop.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DBE7EE4A2ECE3836003DF889 /* MachtiaDesktopTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DBE7EE622ECE3836003DF889 /* Build configuration list for PBXNativeTarget "MachtiaDesktopTests" */;
+			buildPhases = (
+				DBE7EE472ECE3836003DF889 /* Sources */,
+				DBE7EE482ECE3836003DF889 /* Frameworks */,
+				DBE7EE492ECE3836003DF889 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DBE7EE4D2ECE3836003DF889 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DBE7EE4E2ECE3836003DF889 /* MachtiaDesktopTests */,
+			);
+			name = MachtiaDesktopTests;
+			packageProductDependencies = (
+			);
+			productName = MachtiaDesktopTests;
+			productReference = DBE7EE4B2ECE3836003DF889 /* MachtiaDesktopTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DBE7EE542ECE3836003DF889 /* MachtiaDesktopUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DBE7EE652ECE3836003DF889 /* Build configuration list for PBXNativeTarget "MachtiaDesktopUITests" */;
+			buildPhases = (
+				DBE7EE512ECE3836003DF889 /* Sources */,
+				DBE7EE522ECE3836003DF889 /* Frameworks */,
+				DBE7EE532ECE3836003DF889 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DBE7EE572ECE3836003DF889 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DBE7EE582ECE3836003DF889 /* MachtiaDesktopUITests */,
+			);
+			name = MachtiaDesktopUITests;
+			packageProductDependencies = (
+			);
+			productName = MachtiaDesktopUITests;
+			productReference = DBE7EE552ECE3836003DF889 /* MachtiaDesktopUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DBE7EE362ECE3835003DF889 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					DBE7EE3D2ECE3835003DF889 = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+					DBE7EE4A2ECE3836003DF889 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = DBE7EE3D2ECE3835003DF889;
+					};
+					DBE7EE542ECE3836003DF889 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = DBE7EE3D2ECE3835003DF889;
+					};
+				};
+			};
+			buildConfigurationList = DBE7EE392ECE3835003DF889 /* Build configuration list for PBXProject "MachtiaDesktop" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DBE7EE352ECE3835003DF889;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DBE7EE3F2ECE3835003DF889 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DBE7EE3D2ECE3835003DF889 /* MachtiaDesktop */,
+				DBE7EE4A2ECE3836003DF889 /* MachtiaDesktopTests */,
+				DBE7EE542ECE3836003DF889 /* MachtiaDesktopUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DBE7EE3C2ECE3835003DF889 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBE7EE492ECE3836003DF889 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBE7EE532ECE3836003DF889 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DBE7EE3A2ECE3835003DF889 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBE7EE472ECE3836003DF889 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBE7EE512ECE3836003DF889 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DBE7EE4D2ECE3836003DF889 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DBE7EE3D2ECE3835003DF889 /* MachtiaDesktop */;
+			targetProxy = DBE7EE4C2ECE3836003DF889 /* PBXContainerItemProxy */;
+		};
+		DBE7EE572ECE3836003DF889 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DBE7EE3D2ECE3835003DF889 /* MachtiaDesktop */;
+			targetProxy = DBE7EE562ECE3836003DF889 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		DBE7EE5D2ECE3836003DF889 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = W42BY2Q86P;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		DBE7EE5E2ECE3836003DF889 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = W42BY2Q86P;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		DBE7EE602ECE3836003DF889 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W42BY2Q86P;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = rogervdo.MachtiaDesktop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DBE7EE612ECE3836003DF889 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W42BY2Q86P;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = rogervdo.MachtiaDesktop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DBE7EE632ECE3836003DF889 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W42BY2Q86P;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = rogervdo.MachtiaDesktopTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MachtiaDesktop.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MachtiaDesktop";
+			};
+			name = Debug;
+		};
+		DBE7EE642ECE3836003DF889 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W42BY2Q86P;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = rogervdo.MachtiaDesktopTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MachtiaDesktop.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MachtiaDesktop";
+			};
+			name = Release;
+		};
+		DBE7EE662ECE3836003DF889 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W42BY2Q86P;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = rogervdo.MachtiaDesktopUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = MachtiaDesktop;
+			};
+			name = Debug;
+		};
+		DBE7EE672ECE3836003DF889 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = W42BY2Q86P;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = rogervdo.MachtiaDesktopUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = MachtiaDesktop;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DBE7EE392ECE3835003DF889 /* Build configuration list for PBXProject "MachtiaDesktop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBE7EE5D2ECE3836003DF889 /* Debug */,
+				DBE7EE5E2ECE3836003DF889 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DBE7EE5F2ECE3836003DF889 /* Build configuration list for PBXNativeTarget "MachtiaDesktop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBE7EE602ECE3836003DF889 /* Debug */,
+				DBE7EE612ECE3836003DF889 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DBE7EE622ECE3836003DF889 /* Build configuration list for PBXNativeTarget "MachtiaDesktopTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBE7EE632ECE3836003DF889 /* Debug */,
+				DBE7EE642ECE3836003DF889 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DBE7EE652ECE3836003DF889 /* Build configuration list for PBXNativeTarget "MachtiaDesktopUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBE7EE662ECE3836003DF889 /* Debug */,
+				DBE7EE672ECE3836003DF889 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = DBE7EE362ECE3835003DF889 /* Project object */;
+}
