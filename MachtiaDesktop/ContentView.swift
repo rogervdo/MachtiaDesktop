@@ -14,12 +14,14 @@ struct ContentView: View {
         case create = "Crear"
         case library = "Biblioteca"
         case export = "Exportar"
+        case chunkingTest = "Test Fragmentación"
 
         var icon: String {
             switch self {
             case .create: return "plus.circle.fill"
             case .library: return "books.vertical.fill"
             case .export: return "square.and.arrow.up.fill"
+            case .chunkingTest: return "scissors"
             }
         }
     }
@@ -43,6 +45,8 @@ struct ContentView: View {
                     LessonLibraryView()
                 case .export:
                     ExportView()
+                case .chunkingTest:
+                    ChunkingTestView()
                 }
             }
             .navigationTitle(selectedTab.rawValue)

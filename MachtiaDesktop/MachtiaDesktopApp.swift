@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct MachtiaDesktopApp: App {
+    @StateObject private var lessonManager = LessonManager()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(lessonManager)
         }
     }
 }

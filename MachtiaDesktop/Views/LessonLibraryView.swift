@@ -8,118 +8,186 @@
 import SwiftUI
 
 struct LessonLibraryView: View {
+    @EnvironmentObject var lessonManager: LessonManager
     @State private var searchText: String = ""
-    @State private var lessons: [LessonItem] = LessonItem.sampleData
+    @State private var selectedLesson: Lesson?
+    @State private var showDeleteConfirmation = false
+    @State private var lessonToDelete: Lesson?
 
-    var filteredLessons: [LessonItem] {
+    var filteredLessons: [Lesson] {
         if searchText.isEmpty {
-            return lessons
+            return lessonManager.lessons
         } else {
-            return lessons.filter { $0.title.localizedCaseInsensitiveContains(searchText) }
+            return lessonManager.searchLessons(query: searchText)
         }
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            // Header
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Biblioteca de Lecciones")
-                            .font(.largeTitle)
-                            .bold()
-                        Text("\(lessons.count) lecciones creadas")
-                            .font(.subheadline)
-                            .foregroundColor(.secondary)
-                    }
-                    Spacer()
-                }
-                .padding(.horizontal, 30)
-                .padding(.top, 30)
-                .padding(.bottom, 20)
-
-                Divider()
-            }
-
-            // Search Bar
-            HStack {
-                Image(systemName: "magnifyingglass")
-                    .foregroundColor(.secondary)
-                TextField("Buscar lecciones...", text: $searchText)
-                    .textFieldStyle(.plain)
-                if !searchText.isEmpty {
-                    Button(action: { searchText = "" }) {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundColor(.secondary)
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(10)
-            .background(Color.gray.opacity(0.1))
-            .cornerRadius(8)
-            .padding(.horizontal, 30)
-            .padding(.vertical, 16)
-
-            // Lesson List
-            if filteredLessons.isEmpty {
-                VStack(spacing: 16) {
-                    Image(systemName: "books.vertical")
-                        .font(.system(size: 60))
-                        .foregroundColor(.secondary)
-                    Text(searchText.isEmpty ? "No hay lecciones" : "No se encontraron lecciones")
-                        .font(.title3)
-                        .foregroundColor(.secondary)
-                    if searchText.isEmpty {
-                        Text("Crea tu primera lección en la pestaña 'Crear'")
-                            .font(.subheadline)
-                            .foregroundColor(.secondary)
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                ScrollView {
-                    LazyVStack(spacing: 12) {
-                        ForEach(filteredLessons) { lesson in
-                            LessonRow(lesson: lesson)
+        NavigationStack {
+            VStack(spacing: 0) {
+                // Header
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Biblioteca de Lecciones")
+                                .font(.largeTitle)
+                                .bold()
+                            Text("\(lessonManager.lessons.count) lecciones creadas")
+                                .font(.subheadline)
+                                .foregroundColor(.secondary)
                         }
+                        Spacer()
                     }
                     .padding(.horizontal, 30)
-                    .padding(.vertical, 16)
+                    .padding(.top, 30)
+                    .padding(.bottom, 20)
+
+                    Divider()
+                }
+
+                // Search Bar
+                HStack {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundColor(.secondary)
+                    TextField("Buscar lecciones...", text: $searchText)
+                        .textFieldStyle(.plain)
+                    if !searchText.isEmpty {
+                        Button(action: { searchText = "" }) {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundColor(.secondary)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(10)
+                .background(Color.gray.opacity(0.1))
+                .cornerRadius(8)
+                .padding(.horizontal, 30)
+                .padding(.vertical, 16)
+
+                // Lesson List
+                if filteredLessons.isEmpty {
+                    VStack(spacing: 16) {
+                        Image(systemName: "books.vertical")
+                            .font(.system(size: 60))
+                            .foregroundColor(.secondary)
+                        Text(searchText.isEmpty ? "No hay lecciones" : "No se encontraron lecciones")
+                            .font(.title3)
+                            .foregroundColor(.secondary)
+                        if searchText.isEmpty {
+                            Text("Crea tu primera lección en la pestaña 'Crear'")
+                                .font(.subheadline)
+                                .foregroundColor(.secondary)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    ScrollView {
+                        LazyVStack(spacing: 12) {
+                            ForEach(filteredLessons) { lesson in
+                                LessonRow(
+                                    lesson: lesson,
+                                    onView: {
+                                        selectedLesson = lesson
+                                    },
+                                    onDelete: {
+                                        lessonToDelete = lesson
+                                        showDeleteConfirmation = true
+                                    }
+                                )
+                            }
+                        }
+                        .padding(.horizontal, 30)
+                        .padding(.vertical, 16)
+                    }
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .navigationDestination(item: $selectedLesson) { lesson in
+                LessonDetailView(lesson: lesson)
+            }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .alert("Eliminar Lección", isPresented: $showDeleteConfirmation) {
+            Button("Cancelar", role: .cancel) {}
+            Button("Eliminar", role: .destructive) {
+                if let lesson = lessonToDelete {
+                    lessonManager.deleteLesson(lesson)
+                }
+            }
+        } message: {
+            if let lesson = lessonToDelete {
+                Text("¿Estás seguro de que quieres eliminar '\(lesson.title)'? Esta acción no se puede deshacer.")
+            }
+        }
     }
 }
 
 struct LessonRow: View {
-    let lesson: LessonItem
-    
-    private var iconName: String {
-        lesson.sourceType == .youtube ? "play.rectangle.fill" : "doc.text.fill"
+    let lesson: Lesson
+    let onView: () -> Void
+    let onDelete: () -> Void
+
+    private var primaryIcon: String {
+        if let firstSource = lesson.sources.first {
+            switch firstSource.type {
+            case .youtube:
+                return "play.rectangle.fill"
+            case .text:
+                return "doc.text.fill"
+            }
+        }
+        return "doc.fill"
     }
-    
+
     private var iconColor: Color {
-        lesson.sourceType == .youtube ? .red : .blue
+        if let firstSource = lesson.sources.first {
+            switch firstSource.type {
+            case .youtube:
+                return .red
+            case .text:
+                return .blue
+            }
+        }
+        return .gray
     }
 
     var body: some View {
         HStack(spacing: 16) {
             // Icon
-            Image(systemName: iconName)
-                .font(.system(size: 32))
-                .foregroundColor(iconColor)
-                .frame(width: 50)
+            ZStack(alignment: .bottomTrailing) {
+                Image(systemName: primaryIcon)
+                    .font(.system(size: 32))
+                    .foregroundColor(iconColor)
+                    .frame(width: 50, height: 50)
+
+                // Source count badge
+                if lesson.sources.count > 1 {
+                    Text("\(lesson.sources.count)")
+                        .font(.caption2)
+                        .bold()
+                        .foregroundColor(.white)
+                        .padding(4)
+                        .background(Color.blue)
+                        .clipShape(Circle())
+                        .offset(x: 8, y: 8)
+                }
+            }
+            .frame(width: 50)
 
             // Lesson Info
             VStack(alignment: .leading, spacing: 6) {
                 Text(lesson.title)
                     .font(.headline)
+                Text(lesson.description)
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                    .lineLimit(1)
+
                 HStack(spacing: 16) {
-                    Label("\(lesson.chunkCount) fragmentos", systemImage: "square.split.2x2")
+                    Label("\(lesson.sources.count) fuentes", systemImage: "doc.text")
+                    Label("\(lesson.totalChunks) fragmentos", systemImage: "square.split.2x2")
                     Label {
-                        Text(lesson.createdDate, style: .date)
+                        Text(lesson.createdAt, style: .date)
                     } icon: {
                         Image(systemName: "calendar")
                     }
@@ -132,14 +200,16 @@ struct LessonRow: View {
 
             // Actions
             HStack(spacing: 8) {
-                Button(action: { editLesson(lesson) }) {
-                    Image(systemName: "pencil")
-                        .frame(width: 32, height: 32)
+                Button {
+                    onView()
+                } label: {
+                    Label("Ver", systemImage: "eye")
+                        .frame(width: 80, height: 32)
                 }
-                .buttonStyle(.bordered)
-                .help("Editar lección")
+                .buttonStyle(.borderedProminent)
+                .help("Ver detalles de la lección")
 
-                Button(action: { deleteLesson(lesson) }) {
+                Button(action: onDelete) {
                     Image(systemName: "trash")
                         .frame(width: 32, height: 32)
                 }
@@ -156,51 +226,9 @@ struct LessonRow: View {
                 .stroke(Color.gray.opacity(0.2), lineWidth: 1)
         )
     }
-
-    private func editLesson(_ lesson: LessonItem) {
-        // TODO: Implement edit functionality
-    }
-
-    private func deleteLesson(_ lesson: LessonItem) {
-        // TODO: Implement delete functionality
-    }
-}
-
-// Sample Data Model
-struct LessonItem: Identifiable {
-    let id = UUID()
-    let title: String
-    let sourceType: SourceType
-    let chunkCount: Int
-    let createdDate: Date
-
-    enum SourceType {
-        case youtube
-        case text
-    }
-
-    static let sampleData: [LessonItem] = [
-        LessonItem(
-            title: "Introducción al Cultivo de Café",
-            sourceType: .youtube,
-            chunkCount: 12,
-            createdDate: Date().addingTimeInterval(-86400 * 7)
-        ),
-        LessonItem(
-            title: "Técnicas de Poda para Cafetales",
-            sourceType: .text,
-            chunkCount: 8,
-            createdDate: Date().addingTimeInterval(-86400 * 3)
-        ),
-        LessonItem(
-            title: "Control de Plagas Orgánico",
-            sourceType: .youtube,
-            chunkCount: 15,
-            createdDate: Date().addingTimeInterval(-86400 * 1)
-        ),
-    ]
 }
 
 #Preview {
     LessonLibraryView()
+        .environmentObject(LessonManager())
 }

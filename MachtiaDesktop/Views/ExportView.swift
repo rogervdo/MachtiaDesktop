@@ -8,11 +8,11 @@
 import SwiftUI
 
 struct ExportView: View {
+    @EnvironmentObject var lessonManager: LessonManager
     @State private var selectedLessons: Set<UUID> = []
     @State private var exportFormat: ExportFormat = .lessonpack
     @State private var isExporting: Bool = false
     @State private var exportProgress: Double = 0.0
-    @State private var lessons: [LessonItem] = LessonItem.sampleData
 
     enum ExportFormat: String, CaseIterable {
         case lessonpack = "Lesson Pack (.lessonpack)"
@@ -54,11 +54,11 @@ struct ExportView: View {
                     Text("Lecciones disponibles")
                         .font(.headline)
                     Spacer()
-                    Button(selectedLessons.count == lessons.count ? "Deseleccionar todo" : "Seleccionar todo") {
-                        if selectedLessons.count == lessons.count {
+                    Button(selectedLessons.count == lessonManager.lessons.count ? "Deseleccionar todo" : "Seleccionar todo") {
+                        if selectedLessons.count == lessonManager.lessons.count {
                             selectedLessons.removeAll()
                         } else {
-                            selectedLessons = Set(lessons.map { $0.id })
+                            selectedLessons = Set(lessonManager.lessons.map { $0.id })
                         }
                     }
                     .buttonStyle(.link)
@@ -66,7 +66,7 @@ struct ExportView: View {
 
                 ScrollView {
                     VStack(spacing: 8) {
-                        ForEach(lessons) { lesson in
+                        ForEach(lessonManager.lessons) { lesson in
                             ExportLessonRow(
                                 lesson: lesson,
                                 isSelected: selectedLessons.contains(lesson.id)
@@ -165,8 +165,8 @@ struct ExportView: View {
     }
 
     private var totalChunks: Int {
-        lessons.filter { selectedLessons.contains($0.id) }
-            .reduce(0) { $0 + $1.chunkCount }
+        lessonManager.lessons.filter { selectedLessons.contains($0.id) }
+            .reduce(0) { $0 + $1.totalChunks }
     }
 
     private var estimatedSize: String {
@@ -198,9 +198,33 @@ struct ExportView: View {
 }
 
 struct ExportLessonRow: View {
-    let lesson: LessonItem
+    let lesson: Lesson
     let isSelected: Bool
     let onToggle: (Bool) -> Void
+
+    private var primaryIcon: String {
+        if let firstSource = lesson.sources.first {
+            switch firstSource.type {
+            case .youtube:
+                return "play.rectangle.fill"
+            case .text:
+                return "doc.text.fill"
+            }
+        }
+        return "doc.fill"
+    }
+
+    private var iconColor: Color {
+        if let firstSource = lesson.sources.first {
+            switch firstSource.type {
+            case .youtube:
+                return .red
+            case .text:
+                return .blue
+            }
+        }
+        return .gray
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -211,13 +235,13 @@ struct ExportLessonRow: View {
             .toggleStyle(.checkbox)
             .labelsHidden()
 
-            Image(systemName: lesson.sourceType == .youtube ? "play.rectangle.fill" : "doc.text.fill")
-                .foregroundColor(lesson.sourceType == .youtube ? .red : .blue)
+            Image(systemName: primaryIcon)
+                .foregroundColor(iconColor)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(lesson.title)
                     .font(.subheadline)
-                Text("\(lesson.chunkCount) fragmentos")
+                Text("\(lesson.totalChunks) fragmentos • \(lesson.sources.count) fuentes")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -232,4 +256,5 @@ struct ExportLessonRow: View {
 
 #Preview {
     ExportView()
+        .environmentObject(LessonManager())
 }
